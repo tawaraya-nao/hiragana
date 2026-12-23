@@ -159,6 +159,16 @@ let text="";
 function addChar(char){
     text += char;
     document.getElementById("display").textContent = text;
+　　 // 押したひらがなを読み上げる
+    if(char !== "" && char !== "、" && char !== "。"){
+        speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(char);
+        utterance.lang = "ja-JP";
+        utterance.rate = 0.6;
+
+        speechSynthesis.speak(utterance);
+    }
 }
 
 function deleteOne(){
