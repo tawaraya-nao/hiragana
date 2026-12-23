@@ -147,7 +147,7 @@ font-size:36px;
 <button class="btn control bottom-btn" onclick="toSmallTsu()">小</button>
 <button class="btn control bottom-btn" onclick="toDakuon()">゛</button>
 <button class="btn control bottom-btn" onclick="toHandakuon()">゜</button>
-<button></button>
+<button onclick="toggleFullscreen()">⛶ 全画面表示</button>
 <button></button>
 <button class="btn control play-btn" onclick="speakText()">🔊再生</button>
 </div>
@@ -229,7 +229,13 @@ function speakText(){
 
     speechSynthesis.speak(utterance);
 }
-
+function toggleFullscreen(){
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+    } else {
+        document.exitFullscreen();
+    }
+}
 </script>
 
 </body>
